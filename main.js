@@ -109,7 +109,13 @@ function updateHeaderOnScroll() {
 menuToggle?.addEventListener("click", toggleMenu);
 
 document.addEventListener("DOMContentLoaded", () => {
-  document.body.classList.add("is-loaded");
+  // Header entry animation waits for the brain intro (intro.js) to finish.
+  const markLoaded = () => document.body.classList.add("is-loaded");
+  if (document.documentElement.classList.contains("intro-active")) {
+    document.addEventListener("intro:done", markLoaded, { once: true });
+  } else {
+    markLoaded();
+  }
   updateHeaderMetrics();
   updateHeaderOnScroll();
   updateClock();

@@ -900,3 +900,17 @@ body.menu-open .nav__menu-toggle span:nth-child(2) {
     scroll-behavior: auto !important;
   }
 }
+/* Brain intro overlay (intro.js) */
+html.intro-active body {
+  overflow: hidden;
+}
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--color-bg);
+  cursor: pointer;
+}
+.intro canvas {
+  display: block;
+}
