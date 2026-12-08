@@ -109,13 +109,7 @@ function updateHeaderOnScroll() {
 menuToggle?.addEventListener("click", toggleMenu);
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Header entry animation waits for the brain intro (intro.js) to finish.
-  const markLoaded = () => document.body.classList.add("is-loaded");
-  if (document.documentElement.classList.contains("intro-active")) {
-    document.addEventListener("intro:done", markLoaded, { once: true });
-  } else {
-    markLoaded();
-  }
+  document.body.classList.add("is-loaded");
   updateHeaderMetrics();
   updateHeaderOnScroll();
   updateClock();
@@ -199,6 +193,11 @@ document.addEventListener("DOMContentLoaded", () => {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            // Boxes on screen at first load arrive one by one after the header builds in.
+            if (performance.now() < 1500) {
+              const index = Array.prototype.indexOf.call(cards, entry.target);
+              entry.target.style.transitionDelay = `${(0.85 + 0.07 * index).toFixed(2)}s`;
+            }
             entry.target.classList.add("is-visible");
             cardObserver.unobserve(entry.target);
           }

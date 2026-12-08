@@ -34,3 +34,18 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--color-text-muted); }
   .page { padding: 32px 16px 48px; }
   .description { font-size: 16px; }
 }
+
+/* Page builds itself on load */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page > * { animation: fadeInUp 0.55s ease both; animation-delay: 0.32s; }
+.page > :nth-child(1) { animation-delay: 0s; }
+.page > :nth-child(2) { animation-delay: 0.06s; }
+.page > :nth-child(3) { animation-delay: 0.08s; }
+.page > :nth-child(4) { animation-delay: 0.16s; }
+.page > :nth-child(5) { animation-delay: 0.24s; }
+@media (prefers-reduced-motion: reduce) {
+  .page > * { animation: none; }
+}
