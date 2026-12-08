@@ -27,6 +27,7 @@ figure { margin: 32px 0 0; }
 figure img { width: 100%; height: auto; border: 1px solid #eee; border-radius: 4px; }
 figcaption { margin-top: 8px; font-size: 14px; color: var(--color-text-muted); }
 .slide-stack { display: grid; gap: 16px; }
+.slide-stack[hidden] { display: none; }
 .pdf-window { display: none; border: 1px solid var(--color-border); border-radius: 4px; overflow: hidden; background: #f4f4f4; }
 .pdf-window.is-ready { display: block; }
 .pdf-window__bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; font-size: 14px; color: var(--color-text-muted); background: #fff; border-bottom: 1px solid var(--color-border); }
