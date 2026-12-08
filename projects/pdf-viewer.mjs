@@ -79,7 +79,10 @@ async function mount(win) {
   });
 
   win.classList.add("is-ready");
-  if (fallback) fallback.hidden = true;
+  if (fallback) {
+    fallback.hidden = true;
+    fallback.style.display = "none"; // works even if an older cached stylesheet is in use
+  }
   updateCounter(); // after the window is visible, so page positions are real
 }
 
