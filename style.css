@@ -605,6 +605,29 @@ body.is-loaded main section {
   letter-spacing: 0.02em;
 }
 
+.project-card__hover {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 12px 14px;
+  font-size: clamp(11px, 1vw, 14px);
+  line-height: 1.35;
+  color: #fff;
+  background: rgba(15, 15, 15, 0.82);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.project-card:hover .project-card__hover,
+.project-card__link:focus-visible .project-card__hover {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .project-card__note {
   margin: 4px 0 0;
   font-size: clamp(10px, 0.9vw, 13px);
